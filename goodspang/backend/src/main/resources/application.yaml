@@ -1,0 +1,192 @@
+server:
+  port: ${PORT:8080}
+  # OAuth redirects can carry browser cookies plus provider state; keep a modest local-safe headroom.
+  max-http-request-header-size: ${SERVER_MAX_HTTP_REQUEST_HEADER_SIZE:32KB}
+
+app:
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:5173}
+  rate-limit:
+    defaults:
+      max-requests: ${APP_RATE_LIMIT_DEFAULT_MAX_REQUESTS:120}
+      window-seconds: ${APP_RATE_LIMIT_DEFAULT_WINDOW_SECONDS:60}
+    exclude-prefixes:
+      - /uploads/
+      - /swagger-ui
+      - /v3/api-docs
+      - /oauth2/
+      - /login/
+    rules:
+      - pattern: /member/find-id
+        max-requests: 10
+        window-seconds: 600
+      - pattern: /member/signup/email/code
+        max-requests: 5
+        window-seconds: 600
+      - pattern: /member/signup/email/verify
+        max-requests: 20
+        window-seconds: 600
+      - pattern: /member/login
+        max-requests: ${APP_RATE_LIMIT_LOGIN_MAX_REQUESTS:5}
+        window-seconds: ${APP_RATE_LIMIT_LOGIN_WINDOW_SECONDS:60}
+      - pattern: /member/signup
+        max-requests: ${APP_RATE_LIMIT_SIGNUP_MAX_REQUESTS:5}
+        window-seconds: ${APP_RATE_LIMIT_SIGNUP_WINDOW_SECONDS:300}
+      - pattern: /designs/images/upload
+        max-requests: ${APP_RATE_LIMIT_DESIGN_UPLOAD_MAX_REQUESTS:20}
+        window-seconds: ${APP_RATE_LIMIT_DESIGN_UPLOAD_WINDOW_SECONDS:60}
+      - pattern: /designs/*/completed/upload
+        max-requests: ${APP_RATE_LIMIT_DESIGN_COMPLETED_UPLOAD_MAX_REQUESTS:20}
+        window-seconds: ${APP_RATE_LIMIT_DESIGN_COMPLETED_UPLOAD_WINDOW_SECONDS:60}
+      - pattern: /gpu-render/designs/*/jobs
+        max-requests: ${APP_RATE_LIMIT_GPU_RENDER_MAX_REQUESTS:3}
+        window-seconds: ${APP_RATE_LIMIT_GPU_RENDER_WINDOW_SECONDS:600}
+      - pattern: /ai-designs/generate-image
+        max-requests: ${APP_RATE_LIMIT_AI_IMAGE_MAX_REQUESTS:10}
+        window-seconds: ${APP_RATE_LIMIT_AI_IMAGE_WINDOW_SECONDS:60}
+      - pattern: /chatbot/ask
+        max-requests: ${APP_RATE_LIMIT_CHATBOT_MAX_REQUESTS:20}
+        window-seconds: 60
+  upload:
+    profile-dir: ${APP_UPLOAD_PROFILE_DIR:./uploads/profile}
+    product-dir: ${APP_UPLOAD_PRODUCT_DIR:./uploads/product}
+    design-dir: ${APP_UPLOAD_DESIGN_DIR:./uploads/design}
+    designer-banner-dir: ${APP_UPLOAD_DESIGNER_BANNER_DIR:./uploads/designer-banner}
+  mail:
+    from: ${APP_MAIL_FROM:${SPRING_MAIL_USERNAME:}}
+  order:
+    payment-waiting-timeout-minutes: ${APP_ORDER_PAYMENT_WAITING_TIMEOUT_MINUTES:30}
+
+aiplus:
+  base-url: ${AIPLUS_BASE_URL:https://ai.tigrison.com/gateway/api-legacy}
+  api-key: ${AIPLUS_API_KEY:}
+  image-model: ${AIPLUS_IMAGE_MODEL:gemini-3.1-flash-image}
+  chat-model: ${AIPLUS_CHAT_MODEL:gpt-6-luna}
+  timeout-seconds: ${AIPLUS_TIMEOUT:180}
+
+gpu-render:
+  worker-token: ${GPU_RENDER_WORKER_TOKEN:}
+  queue-dir: ${GPU_RENDER_QUEUE_DIR:./private/gpu-render-jobs}
+
+toss:
+  secret-key: ${TOSS_SECRET_KEY:}
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 8MB
+  # Spring Boot does not read .env files by default. Load the local OAuth values when present;
+  # deployment environments can still provide the same keys as ordinary environment variables.
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    default: local
+
+  application:
+    name: goodsboys
+
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          # SMTP 무한 대기 방지 — 발송이 트랜잭션 안에서 돌므로 행이 아니라 실패(로그)로 끝나야 함
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: ${SPRING_JPA_FORMAT_SQL:false}
+
+  datasource:
+    commerce:
+      url: ${SPRING_DATASOURCE_COMMERCE_URL:jdbc:postgresql://localhost:5432/goodpang}
+      username: ${SPRING_DATASOURCE_COMMERCE_USERNAME:postgres}
+      password: ${SPRING_DATASOURCE_COMMERCE_PASSWORD}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        maximum-pool-size: ${SPRING_DATASOURCE_COMMERCE_HIKARI_MAXIMUM_POOL_SIZE:3}
+        minimum-idle: ${SPRING_DATASOURCE_COMMERCE_HIKARI_MINIMUM_IDLE:0}
+        connection-timeout: ${SPRING_DATASOURCE_COMMERCE_HIKARI_CONNECTION_TIMEOUT:30000}
+        idle-timeout: ${SPRING_DATASOURCE_COMMERCE_HIKARI_IDLE_TIMEOUT:300000}
+        max-lifetime: ${SPRING_DATASOURCE_COMMERCE_HIKARI_MAX_LIFETIME:1200000}
+        data-source-properties:
+          prepareThreshold: 0
+          preparedStatementCacheQueries: 0
+          preferQueryMode: simple
+
+    content:
+      url: ${SPRING_DATASOURCE_CONTENT_URL:jdbc:postgresql://localhost:5432/goodpang_content}
+      username: ${SPRING_DATASOURCE_CONTENT_USERNAME:postgres}
+      password: ${SPRING_DATASOURCE_CONTENT_PASSWORD}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        maximum-pool-size: ${SPRING_DATASOURCE_CONTENT_HIKARI_MAXIMUM_POOL_SIZE:3}
+        minimum-idle: ${SPRING_DATASOURCE_CONTENT_HIKARI_MINIMUM_IDLE:0}
+        connection-timeout: ${SPRING_DATASOURCE_CONTENT_HIKARI_CONNECTION_TIMEOUT:30000}
+        idle-timeout: ${SPRING_DATASOURCE_CONTENT_HIKARI_IDLE_TIMEOUT:300000}
+        max-lifetime: ${SPRING_DATASOURCE_CONTENT_HIKARI_MAX_LIFETIME:1200000}
+        data-source-properties:
+          prepareThreshold: 0
+          preparedStatementCacheQueries: 0
+          preferQueryMode: simple
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:local-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:local-google-client-secret}
+            scope:
+              - email
+              - profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+          kakao:
+            client-id: ${KAKAO_CLIENT_ID:local-kakao-client-id}
+            client-secret: ${KAKAO_CLIENT_SECRET:local-kakao-client-secret}
+            client-authentication-method: client_secret_post
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            client-name: Kakao
+            scope:
+              - account_email
+              - profile_nickname
+
+        provider:
+          kakao:
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            token-uri: https://kauth.kakao.com/oauth/token
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            user-name-attribute: id
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:86400000}
+  cookie-name: ${JWT_COOKIE_NAME:ACCESS_TOKEN}
+  cookie-secure: ${JWT_COOKIE_SECURE:false}
+  cookie-same-site: ${JWT_COOKIE_SAME_SITE:Lax}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+# chatbot:
+#   python:
+#     base-url: ${CHATBOT_PYTHON_BASE_URL:http://127.0.0.1:8000}
+#     timeout-ms: ${CHATBOT_PYTHON_TIMEOUT_MS:8000}

@@ -1,0 +1,6 @@
+/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.sh text eol=lf
+/deploy/vm/goodspang-deploy text eol=lf
+/deploy/vm/goodspang-schema-check text eol=lf

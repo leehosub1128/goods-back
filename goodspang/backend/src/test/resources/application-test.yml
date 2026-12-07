@@ -1,0 +1,36 @@
+# Test-only override, layered on top of src/main/resources/application.yaml via the "test"
+# profile. Integration tests hit the real signup/login endpoints repeatedly across several
+# test classes in one run, which trips the production rate limiter (5 signups per 5 minutes
+# per IP) well before any single test is doing anything abusive. Relax it for tests only.
+spring:
+  datasource:
+    commerce:
+      url: ${TEST_COMMERCE_URL:jdbc:postgresql://localhost:55439/goodsboys_test_commerce}
+      username: ${TEST_DB_USER:goodsboys_test}
+      password: ${TEST_DB_PASSWORD}
+    content:
+      url: ${TEST_CONTENT_URL:jdbc:postgresql://localhost:55439/goodsboys_test_content}
+      username: ${TEST_DB_USER:goodsboys_test}
+      password: ${TEST_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+app:
+  order:
+    live-checkout-enabled: true
+  upload:
+    profile-dir: build/test-uploads/profile
+    product-dir: build/test-uploads/product
+    design-dir: build/test-uploads/design
+    designer-banner-dir: build/test-uploads/banner
+  rate-limit:
+    defaults:
+      max-requests: 10000
+      window-seconds: 60
+    rules:
+      - pattern: /member/login
+        max-requests: 10000
+        window-seconds: 60
+      - pattern: /member/signup
+        max-requests: 10000
+        window-seconds: 60

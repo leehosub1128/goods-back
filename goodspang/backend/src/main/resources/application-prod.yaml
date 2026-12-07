@@ -1,0 +1,55 @@
+server:
+  forward-headers-strategy: framework
+
+app:
+  frontend-url: ${APP_FRONTEND_URL}
+  admin:
+    bootstrap-enabled: ${APP_ADMIN_BOOTSTRAP_ENABLED:false}
+    allow-default-password: false
+    initial-password: ${APP_ADMIN_INITIAL_PASSWORD:}
+  upload:
+    profile-dir: ${APP_UPLOAD_PROFILE_DIR}
+    product-dir: ${APP_UPLOAD_PRODUCT_DIR}
+    design-dir: ${APP_UPLOAD_DESIGN_DIR}
+    designer-banner-dir: ${APP_UPLOAD_DESIGNER_BANNER_DIR}
+
+spring:
+  mail:
+    username: ${SPRING_MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    commerce:
+      url: ${SPRING_DATASOURCE_COMMERCE_URL}
+      username: ${SPRING_DATASOURCE_COMMERCE_USERNAME}
+      password: ${SPRING_DATASOURCE_COMMERCE_PASSWORD}
+    content:
+      url: ${SPRING_DATASOURCE_CONTENT_URL}
+      username: ${SPRING_DATASOURCE_CONTENT_USERNAME}
+      password: ${SPRING_DATASOURCE_CONTENT_PASSWORD}
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+          kakao:
+            client-id: ${KAKAO_CLIENT_ID}
+            client-secret: ${KAKAO_CLIENT_SECRET}
+
+toss:
+  secret-key: ${TOSS_SECRET_KEY}
+
+jwt:
+  secret: ${JWT_SECRET}
+  cookie-secure: true
+  cookie-same-site: ${JWT_COOKIE_SAME_SITE:Lax}
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false

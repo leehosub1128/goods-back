@@ -1,0 +1,13 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+
+  datasource:
+    commerce:
+      url: ${SPRING_DATASOURCE_COMMERCE_URL:jdbc:postgresql://localhost:5432/goodpang}
+      username: ${SPRING_DATASOURCE_COMMERCE_USERNAME:postgres}
+
+    content:
+      url: ${SPRING_DATASOURCE_CONTENT_URL:jdbc:postgresql://localhost:5432/goodpang_content}
+      username: ${SPRING_DATASOURCE_CONTENT_USERNAME:postgres}

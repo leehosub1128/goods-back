@@ -1,0 +1,13 @@
+.git
+.gradle
+.idea
+build
+out
+*.log
+bootrun*.log
+chatbot-starter
+.env
+.env.*
+!.env.example
+private/
+uploads/

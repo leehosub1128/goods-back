@@ -1,0 +1,2 @@
+﻿{"messages":[{"role":"system","content":"너는 쇼핑몰 고객센터 상담사다."},{"role":"user","content":"환불은 언제까지 가능해요?"},{"role":"assistant","content":"상품 수령일 기준 7일 이내 환불 요청이 가능합니다. 단순 변심 환불의 경우 왕복 배송비는 고객 부담입니다."}]}
+{"messages":[{"role":"system","content":"너는 쇼핑몰 고객센터 상담사다."},{"role":"user","content":"사이즈를 어떻게 고르면 좋을까요?"},{"role":"assistant","content":"상품 상세 페이지의 실측표를 먼저 확인해 주세요. 브랜드별 사이즈 편차가 있어 기존 구매 리뷰를 함께 참고하시면 더 정확합니다."}]}

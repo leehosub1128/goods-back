@@ -19,7 +19,7 @@ export default defineConfig({
   test: {
     // Bound jsdom workers so CI and concurrent Java builds don't starve UI tests.
     maxWorkers: 2,
-    env: { VITE_TOSS_CLIENT_KEY: 'test_widget_fixture', VITE_TOSS_TEST_CLIENT_KEY: 'test_widget_fixture' },
+    env: { VITE_TOSS_CLIENT_KEY: 'test_gck_fixture', VITE_TOSS_TEST_CLIENT_KEY: 'test_gck_fixture' },
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.js'],
     globals: true,

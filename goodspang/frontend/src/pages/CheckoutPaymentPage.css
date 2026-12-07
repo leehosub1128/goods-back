@@ -1,0 +1,92 @@
+.checkout-payment-page {
+    width: min(100% - 32px, 720px);
+    margin: 40px auto;
+}
+
+.checkout-payment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.checkout-payment-pay-button,
+.checkout-success-button,
+.checkout-fail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #ff795e;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.checkout-payment-pay-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.checkout-success-card,
+.checkout-fail-card {
+    max-width: 560px;
+    margin: 48px auto;
+    padding: 32px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+}
+
+.checkout-fail-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.checkout-fail-button:not(.primary) {
+    background: #374151;
+}
+
+.toss-test-window {
+    box-sizing: border-box;
+    width: min(100%, 520px);
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding: 20px 16px 0;
+    background: #fff;
+}
+
+.toss-test-window-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+    padding: 4px 8px 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.toss-test-window-header h1 { margin: 0; font-size: 1.25rem; }
+.toss-test-window-header p { margin: 4px 0 0; color: #4b5563; font-size: 0.875rem; }
+.toss-test-window-total strong { display: block; color: #161a22; font-size: 1.5rem; }
+
+.toss-test-window-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0 16px;
+    background: #fff;
+}
+
+.toss-test-window-actions .checkout-payment-pay-button {
+    width: 100%;
+    background: #272321;
+}

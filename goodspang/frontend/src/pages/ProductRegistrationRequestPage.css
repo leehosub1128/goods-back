@@ -1,0 +1,111 @@
+.page.product-registration-request-page {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+.request-tabs {
+    display: inline-flex;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 16px;
+}
+
+.request-tabs button {
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.request-tabs button.active {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.request-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+.request-panel,
+.request-preview {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.request-form {
+    display: grid;
+    gap: 10px;
+}
+
+.request-form select,
+.request-form textarea {
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 12px;
+    font: inherit;
+}
+
+.field-help-text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.request-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.secondary-link {
+    color: var(--color-text-muted);
+}
+
+.request-actions button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.request-preview img {
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+}
+
+.empty-preview {
+    height: 340px;
+    border-radius: 16px;
+    border: 1px dashed var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+    .request-layout {
+        grid-template-columns: 1fr;
+    }
+}

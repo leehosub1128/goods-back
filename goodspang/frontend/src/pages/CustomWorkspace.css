@@ -1,0 +1,112 @@
+.custom-workspace {
+    --workspace-paper: #f3f1ed radial-gradient(circle, rgba(92, 82, 70, .14) 1px, transparent 1.2px) 0 0 / 18px 18px;
+    --workspace-gutter: 28px;
+    --workspace-card-radius: 28px;
+}
+
+.page.custom-workspace {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+.workspace-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.workspace-nav a {
+    padding: 12px 18px; border-radius: var(--radius-pill); background: #fff;
+    border: 1px solid rgba(15,23,42,.08); font-weight: 700; color: var(--color-text); text-decoration: none;
+}
+.workspace-nav a[aria-current="page"] { background: var(--color-accent); border-color: var(--color-accent); color: white; }
+.workspace-nav a:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+.custom-workspace > .vlab { max-width: none; margin: 0; --ink: var(--color-text); --rule:var(--color-border); --muted:var(--color-text-muted); }
+.custom-workspace .vlab-mat { background:var(--workspace-paper); }
+.custom-workspace .vlab-desk {border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:none;}
+.custom-workspace .vlab-rail { background:#faf7f2; }
+.custom-workspace .vlab-rail button[aria-pressed=true] { background:var(--color-accent); color:#fff; }
+.custom-workspace .vlab-layers button[aria-pressed=true] { background:#f8e5df; color:var(--color-text); }
+.custom-workspace .workspace-card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--workspace-gutter);
+    border: 1px solid var(--color-border);
+    border-radius: var(--workspace-card-radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+.workspace-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin-bottom: 18px;
+}
+.workspace-panel-heading > div:first-child { flex: 1 1 225px; min-width: 0; }
+.custom-workspace .workspace-panel-heading h2 {
+    margin: 0 0 8px;
+    font-size: clamp(23px, 2.4vw, 28px);
+    line-height: 1.4;
+    font-weight: 900;
+    letter-spacing: 0;
+    color: var(--color-text);
+}
+.custom-workspace .workspace-panel-heading p { margin:0; color:var(--color-text-muted); line-height:1.7; font-size:1rem; }
+@media (max-width:768px) {
+    .page.custom-workspace {padding:18px 16px 60px; --workspace-gutter:14px; --workspace-card-radius:20px;}
+    .workspace-nav {gap:6px;}
+    .workspace-nav a {padding:10px clamp(8px,2.4vw,12px);font-size:14px;}
+    .workspace-panel-heading > div:first-child {flex-basis:100%;}
+}
+
+.custom-workspace > .workspace-heading {
+    padding: clamp(20px, 3vw, 30px);
+    margin-bottom: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: #faf7f2;
+    color: var(--color-text);
+    box-shadow: var(--shadow-sm);
+}
+
+.workspace-heading h1 {
+    font-size: clamp(32px, 4vw, 42px);
+    line-height: 1.35;
+    margin: 6px 0 10px;
+    letter-spacing: 0;
+    font-weight: 900;
+}
+
+.workspace-heading p {
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .workspace-heading p { min-height: 2lh; }
+}
+
+.custom-workspace .vlab :is(.vlab-bar b,.vlab-rail small,.vlab-foot,.vlab-note) {
+    font-family: inherit;
+    letter-spacing: normal;
+    font-size: 12px;
+}
+.custom-workspace .vlab .vlab-help b { color: var(--color-accent-strong); }
+.custom-workspace .vlab-foot,
+.custom-workspace .vlab-layers button:not([aria-pressed=true]) { background: var(--color-surface-soft); }
+.custom-workspace .vlab-rail button,
+.custom-workspace .vlab-ops button { border-radius: var(--radius-sm); }
+.custom-workspace .vlab-ops button { min-height: 34px; }
+.custom-workspace .vlab-export > :is(button,a) {
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+}
+.custom-workspace .vlab-export > button:first-of-type {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: white;
+}

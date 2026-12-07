@@ -1,0 +1,14 @@
+.version-browser { min-width:0; color:#423c36; }
+.design-history-card > .version-browser { margin:4px 16px 10px; }
+.version-browser > summary {
+    display:flex; align-items:center; gap:7px; min-height:38px; padding:6px 10px;
+    border:1px solid #e2ddd7; border-radius:9px; background:#faf8f5;
+    list-style:none; cursor:pointer; font-size:13px; font-weight:600;
+}
+.version-browser > summary::marker { content:''; }
+.version-browser > summary::-webkit-details-marker { display:none; }
+.version-browser > summary:focus-visible { outline:2px solid #a94f37; outline-offset:2px; }
+.version-browser-count { padding:1px 6px; border-radius:8px; background:#ede7df; font-size:11px; font-variant-numeric:tabular-nums; }
+.version-browser-toggle { margin-left:auto; flex:none; }
+.version-browser[open] > summary .version-browser-toggle { transform:rotate(45deg); }
+.version-browser > section { padding:6px 2px; }

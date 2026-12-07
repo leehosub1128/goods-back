@@ -1,0 +1,21 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { expect, test, vi } from 'vitest';
+import FindIdPage from './FindIdPage';
+import { findId } from '../api/memberApi';
+vi.mock('../api/memberApi', () => ({ findId: vi.fn() }));
+test('requires birth date and submits all three matching fields', async () => {
+    const user = userEvent.setup();
+    findId.mockResolvedValue({ data: { providerId: 'goodsuser' } });
+    render(<MemoryRouter><FindIdPage /></MemoryRouter>);
+    await user.type(screen.getByLabelText('이름'), '홍길동');
+    await user.type(screen.getByLabelText('이메일'), 'user@example.com');
+    await user.click(screen.getByRole('button', { name: '아이디 찾기' }));
+    expect(findId).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('생년월일을 입력해주세요.');
+    await user.type(screen.getByLabelText('생년월일'), '2000-01-01');
+    await user.click(screen.getByRole('button', { name: '아이디 찾기' }));
+    expect(await screen.findByText('goodsuser')).toBeVisible();
+    expect(findId).toHaveBeenCalledWith({ name: '홍길동', email: 'user@example.com', birthDate: '2000-01-01' });
+});

@@ -1,0 +1,32 @@
+.route-error {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(circle at top right, #e6efff, #f7f9fc 60%);
+    color: #17243a;
+}
+.route-error-card {
+    width: min(100%, 600px);
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid #dce5f0;
+    border-radius: 24px;
+    background: #fff;
+}
+.route-error-brand { font-size: 20px; font-weight: 800; color: #1f5de5; }
+.route-error-code { margin-top: 40px; color: #1f5de5; font-weight: 700; }
+.route-error h1 { margin: 12px 0 20px; font-size: clamp(24px, 4vw, 32px); }
+.route-error p { line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.route-error-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.route-error-actions a, .route-error-actions button {
+    padding: 12px 18px;
+    border: 1px solid #dce5f0;
+    border-radius: 12px;
+    font: inherit;
+    text-decoration: none;
+    color: #17243a;
+    background: #f7f9fc;
+    cursor: pointer;
+}
+.route-error-actions button { background: #1f5de5; color: #fff; border-color: #1f5de5; }
+.route-error a:focus-visible, .route-error button:focus-visible { outline: 3px solid #75a7ff; outline-offset: 3px; }

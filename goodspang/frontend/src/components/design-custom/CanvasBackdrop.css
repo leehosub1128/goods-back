@@ -1,0 +1,11 @@
+.canvas-backdrop { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:8px 14px; font-size:12px; color:#403c38; }
+.canvas-backdrop strong { margin-right:3px; }
+.canvas-backdrop button { display:grid; place-items:center; width:30px; height:30px; background:white; border:1px solid #d8d4cf; border-radius:7px; cursor:pointer; }
+.canvas-backdrop button[aria-pressed="true"] { outline:2px solid #ae4d35; outline-offset:1px; }
+.canvas-backdrop i { display:block; width:17px; height:17px; border-radius:3px; border:1px solid #aaa; }
+.canvas-backdrop label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+.canvas-backdrop input[type=color] { width:26px; height:26px; padding:1px; cursor:pointer; }
+.canvas-backdrop small { color:#645f59; font:inherit; font-size:11px; }
+.artboard-preview-surface, .vlab .vlab-sheet.artboard-preview-surface, .fabric-preview .canvas-container {
+    background:var(--artboard-preview, repeating-conic-gradient(#d6d7d9 0 25%, #f9f9fa 0 50%) 0 0 / 16px 16px);
+}

@@ -1,0 +1,216 @@
+﻿.designer-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.safety-dialog.design-art-dialog {
+    box-sizing: border-box;
+    width: fit-content;
+    min-width: min(18rem, calc(100vw - 24px));
+    max-width: min(56rem, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: clamp(12px, 2.5vw, 24px);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+.design-art-dialog header { margin: 0 0 12px; }
+.design-art-dialog header button { flex: none; min-height: 44px; background: #faf7f2; border: 1px solid var(--color-border); }
+.design-art-dialog figure { margin: 0; display: grid; justify-items: center; gap: 8px; min-width: 0; grid-template-columns: minmax(0,1fr); }
+.design-art-dialog figure img { display: block; max-width: 100%; max-height: min(68dvh, 45rem); width: auto; height: auto; object-fit: contain; }
+.design-art-dialog figcaption { max-width: min(78vw, 48rem); overflow-wrap: anywhere; text-align: center; color: var(--color-text-muted); }
+.designer-card-body { min-width: 0; overflow-wrap: anywhere; }
+
+.designer-profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+    border: 1px solid #d9d9d9;
+    border-radius: 28px;
+    background: #fff;
+}
+
+.designer-detail-banner {
+    width: 100%;
+    height: clamp(140px, 26vw, 280px);
+    border-radius: 20px;
+    object-fit: cover;
+    background: #f3f4f6;
+}
+
+.designer-back-button {
+    align-self: flex-start;
+    border: 0;
+    background: transparent;
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.designer-profile-main {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.designer-profile-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #f1f1f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+}
+
+.designer-avatar-image,
+.designer-thumb-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.designer-thumb-image { object-fit: contain; }
+
+.designer-profile-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.designer-profile-label,
+.designer-card-tag {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #777;
+}
+
+.designer-profile-label {
+    color: var(--designer-accent);
+}
+
+.designer-profile-copy h1,
+.designer-card-body h3 {
+    margin: 0;
+}
+
+.designer-profile-copy p,
+.designer-card-body p {
+    margin: 0;
+    color: #666;
+    line-height: 1.6;
+}
+
+.designer-stat-grid,
+.designer-product-grid,
+.designer-design-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.designer-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.designer-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: #f8f8f8;
+}
+
+.designer-stat-card strong {
+    color: var(--designer-accent);
+}
+
+.designer-stat-card span {
+    font-size: 13px;
+    color: #777;
+}
+
+.designer-stat-card strong,
+.designer-card-body strong {
+    font-size: 18px;
+    color: #111;
+}
+
+.designer-section-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.designer-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.designer-section-head h2 {
+    margin: 0;
+}
+
+.designer-section-head button {
+    border: 0;
+    background: transparent;
+    color: #444;
+    cursor: pointer;
+}
+
+.designer-product-grid,
+.designer-design-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.designer-product-card,
+.designer-design-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e2e2;
+    border-radius: 24px;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+}
+
+.designer-product-thumb,
+.designer-design-thumb {
+    aspect-ratio: 1 / 1;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.designer-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+}
+
+@media (max-width: 768px) {
+    .designer-profile-card {
+        padding: 24px;
+    }
+
+    .designer-profile-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .designer-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}

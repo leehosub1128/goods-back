@@ -1,0 +1,72 @@
+﻿.social-callback-page {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px 80px;
+    background:
+        radial-gradient(circle at top left, rgba(109, 74, 255, 0.1), transparent 34%),
+        linear-gradient(180deg, #fcfcff 0%, #f7f5ff 100%);
+}
+
+.social-callback-card {
+    width: 100%;
+    max-width: 540px;
+    padding: 42px 34px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: #ffffff;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.social-callback-spinner {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    border: 5px solid rgba(109, 74, 255, 0.14);
+    border-top-color: var(--color-accent);
+    animation: social-callback-spin 0.9s linear infinite;
+}
+
+.social-callback-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #7c3aed;
+}
+
+.social-callback-card h1 {
+    margin-bottom: 10px;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--color-text);
+}
+
+.social-callback-card p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+@keyframes social-callback-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .social-callback-card {
+        padding: 34px 24px;
+    }
+
+    .social-callback-card h1 {
+        font-size: 27px;
+    }
+}

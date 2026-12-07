@@ -1,0 +1,102 @@
+.order-detail-page {
+    width: min(100% - 32px, 900px);
+    margin: 40px auto;
+}
+
+.order-detail-header,
+.order-detail-item,
+.order-detail-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.order-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.order-detail-actions button {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.order-detail-actions button:disabled {
+    opacity: 0.55;
+}
+
+.order-detail-card {
+    margin: 20px 0;
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.order-detail-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.order-detail-item img {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.order-detail-item > div {
+    flex: 1;
+}
+
+.order-detail-item-main {
+    min-width: 0;
+}
+
+.order-review-form {
+    display: grid;
+    max-width: 420px;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.order-review-form label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.order-review-form select,
+.order-review-form textarea {
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.order-review-form textarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.order-review-form button {
+    justify-self: start;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #ff795e;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.order-detail-total {
+    padding-top: 18px;
+}

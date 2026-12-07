@@ -1,0 +1,85 @@
+/* Page-specific selectors keep lazy-loaded desktop styles from overriding mobile layout. */
+@media (max-width: 1024px) {
+    .app-shell .cart-summary { position: static; }
+    .app-shell .product-design-layer-panel {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin: 24px 0 0;
+        order: 2;
+    }
+    .app-shell .product-preview-box { display: flex; flex-direction: column; }
+    .app-shell .product-design-layer-list { max-height: 220px; overflow-y: auto; }
+}
+
+@media (max-width: 768px) {
+    .app-shell .custom-top-tabs {
+        overflow-x: auto;
+        gap: 8px;
+        padding: 3px 2px 10px;
+        scrollbar-width: thin;
+    }
+    .app-shell .custom-top-tab { flex-shrink: 0; padding: 12px 14px; font-size: 14px; }
+    .app-shell .custom-layout, .app-shell .custom-box { gap: 14px; }
+    .app-shell .custom-assets-panel { padding: 16px; }
+    .app-shell .custom-assets-panel summary { margin-bottom: 0; }
+    .app-shell .custom-assets-panel[open] summary { margin-bottom: 12px; }
+    .app-shell .custom-editor-shell, .app-shell .editor-side-panel { padding: 12px; border-radius: 18px; }
+    .app-shell .custom-preview { min-height: 0; border-radius: 16px; }
+    .app-shell .editor-toolbar { gap: 6px; }
+    .app-shell .toolbar-icon-button { width: 44px; height: 44px; }
+    .app-shell .save-name-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+    .app-shell .product-build-card { padding: 14px; border-radius: 20px; }
+    .app-shell .product-custom-preview-card { padding: 16px; border-radius: 20px; min-width: 0; }
+    .app-shell .product-build-card .product-custom-preview-card { padding: 0; }
+    .app-shell .product-build-settings .product-custom-form-card { padding: 0; }
+    .app-shell .product-preview-box { padding: 16px; border-radius: 18px; }
+    .app-shell .product-custom-panel-header h2 { font-size: 23px; }
+    .app-shell .catalog-hint-badge { white-space: normal; }
+    .app-shell .product-summary-thumb { flex: 0 0 64px; }
+    .app-shell .product-summary-copy { min-width: 0; overflow-wrap: anywhere; }
+    .app-shell .case-color-swatch { width: 44px; height: 44px; }
+    .app-shell .design-library-modal { max-height: calc(100dvh - 28px); min-width: 0; }
+
+    .app-shell .goods-filter-chips { flex-wrap: nowrap; overflow-x: auto; padding: 3px 2px 12px; }
+    .app-shell .goods-filter-chips a { flex-shrink: 0; }
+    .app-shell .goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .app-shell .goods-card { border-radius: 18px; min-width: 0; }
+    .app-shell .goods-thumb { height: auto; aspect-ratio: 1; }
+    .app-shell .goods-body { padding: 12px; }
+    .app-shell .goods-body h3 { font-size: 16px; }
+    .app-shell .goods-meta-row { flex-wrap: wrap; gap: 4px; }
+    .app-shell .goods-designer { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; }
+    .app-shell .goods-price { font-size: 15px; }
+    .app-shell .goods-badge { top: 8px; left: 8px; }
+    .app-shell .goods-like-button { margin-left: auto; }
+    .app-shell .detail-info { min-width: 0; padding: 20px; }
+    .app-shell .detail-image.main { min-height: 0; aspect-ratio: 1; }
+    .app-shell .detail-action-buttons { gap: 8px; }
+    .app-shell .detail-action-buttons > button { flex: 1 1 130px; min-height: 48px; }
+    .app-shell .product-feedback-section { padding: 18px; }
+
+    .app-shell .cart-item-card { grid-template-columns: 24px 80px minmax(0, 1fr); gap: 12px; padding: 16px; }
+    .app-shell .cart-item-thumb { grid-column: 2; height: 80px; }
+    .app-shell .cart-item-info { grid-column: 3; min-width: 0; }
+    .app-shell .cart-item-info h3 { font-size: 16px; }
+    .app-shell .cart-item-quantity { grid-column: 2 / -1; justify-self: start; gap: 8px; padding: 0 4px; }
+    .app-shell .cart-item-quantity button { width: 44px; height: 44px; }
+    .app-shell .cart-item-total { grid-column: 2 / -1; justify-self: end; }
+    .app-shell .cart-selection-bar { flex-wrap: wrap; padding: 14px; }
+    .app-shell .cart-summary, .app-shell .checkout-panel, .app-shell .checkout-summary { padding: 20px; }
+    .app-shell .checkout-item { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px; }
+    .app-shell .checkout-item-thumb { height: 72px; }
+    .app-shell .checkout-item strong { font-size: 16px; }
+    .app-shell .checkout-address-card div, .app-shell .checkout-section-head { flex-wrap: wrap; }
+    .app-shell .designer-store-settings-footer { align-items: stretch; flex-direction: column; }
+    .app-shell .mypage-section { min-width: 0; }
+    .app-shell .address-card-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 360px) {
+    .app-shell .goods-grid { gap: 8px; }
+    .app-shell .goods-body { padding: 10px; }
+    .app-shell .cart-item-card { grid-template-columns: 22px 60px minmax(0, 1fr); gap: 8px; padding: 12px; }
+    .app-shell .cart-item-thumb { height: 64px; }
+}

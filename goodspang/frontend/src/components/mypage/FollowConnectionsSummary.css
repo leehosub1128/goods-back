@@ -1,0 +1,13 @@
+.mypage-connections-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.mypage-connections-panel { padding: 22px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); min-width: 0; }
+.mypage-connections-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--color-text); text-decoration: none; }
+.mypage-connections-title h3 { margin: 0; font-size: 20px; }
+.mypage-connections-title h3 span { color: var(--color-primary); margin-left: 6px; }
+.mypage-connections-title > span { font-size: 14px; color: var(--color-primary); }
+.mypage-connections-panel header p { margin: 10px 0 18px; color: var(--color-text-muted); }
+.mypage-connections-panel .connections-list li { padding: 12px; }
+.mypage-connections-panel .follow-button { padding: 8px 14px; white-space: nowrap; }
+.mypage-connections-panel .connection-profile { flex: 1; }
+.mypage-connections-empty { padding: 24px 0; color: var(--color-text-muted); }
+.mypage-connections-title:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 4px; }
+@media (max-width: 900px) { .mypage-connections-grid { grid-template-columns: 1fr; } }

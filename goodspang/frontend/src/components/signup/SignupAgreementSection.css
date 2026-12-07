@@ -1,0 +1,11 @@
+.signup-agreement-item { width: 100%; }
+.signup-agreement-item details { margin: 8px 0 14px; padding: 0 12px; }
+.signup-agreement-item summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; font-size: 13px; }
+.signup-agreement-content { padding: 16px; max-height: 280px; overflow: auto; background: white; border: 1px solid var(--color-border); border-radius: 12px; }
+.signup-agreement-content h3 { font-size: 14px; margin: 12px 0 4px; }
+.signup-agreement-content p, .signup-agreement-note { font-size: 13px; line-height: 1.8; color: var(--color-text-muted); }
+.signup-checks .signup-agree-all { background: var(--color-accent-soft); font-weight: 700; }
+.signup-steps { display: flex; gap: 8px; margin: 24px 0; }
+.signup-steps button { flex: 1; min-height: 48px; border: 1px solid var(--color-border); border-radius: 12px; background: white; color: var(--color-text); cursor: pointer; font-weight: 600; }
+.signup-steps button[aria-selected='true'] { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+.signup-steps button:disabled { opacity: .5; cursor: not-allowed; }

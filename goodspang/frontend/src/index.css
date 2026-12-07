@@ -1,0 +1,45 @@
+html {
+    min-width: 320px;
+    min-height: 100%;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+.design-snapshot-summary {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.design-snapshot-summary p,
+.design-snapshot-summary ul,
+.design-snapshot-summary ol {
+    margin: 4px 0;
+}
+
+.design-snapshot-summary details {
+    margin-top: 6px;
+}
+
+.design-snapshot-summary summary {
+    cursor: pointer;
+}

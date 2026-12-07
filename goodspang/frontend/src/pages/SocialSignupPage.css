@@ -1,0 +1,155 @@
+.social-signup-page {
+    padding: 48px 24px 80px;
+    background:
+        radial-gradient(circle at top left, rgba(109, 74, 255, 0.08), transparent 32%),
+        linear-gradient(180deg, #fcfcff 0%, #f7f5ff 100%);
+}
+
+.social-signup-card {
+    padding: 36px;
+}
+
+.social-signup-header {
+    margin-bottom: 24px;
+}
+
+.social-signup-header h1 {
+    margin-bottom: 10px;
+    font-size: 34px;
+}
+
+.social-signup-provider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.social-provider-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    padding: 10px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: capitalize;
+    color: #111827;
+    background: #eef2ff;
+}
+
+.social-provider-chip.google {
+    background: rgba(66, 133, 244, 0.12);
+    color: #1d4ed8;
+}
+
+.social-provider-chip.kakao {
+    background: rgba(254, 229, 0, 0.42);
+    color: #111827;
+}
+
+.social-provider-caption {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.social-signup-form {
+    gap: 18px;
+}
+
+.social-signup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.social-signup-field label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+}
+
+.social-signup-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-signup-input.is-disabled {
+    background: #f8fafc;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.social-signup-help {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.social-signup-inline-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-signup-check-button {
+    min-width: 100px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.social-signup-check-button:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.social-signup-helper {
+    font-size: 13px;
+    margin: 2px 0 0;
+    color: #6b7280;
+}
+
+.social-signup-helper.is-success {
+    color: #0f9f6e;
+    font-weight: 700;
+}
+
+.social-signup-helper.is-error {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.social-signup-submit {
+    min-height: 54px;
+    margin-top: 4px;
+    border-radius: 16px;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.social-signup-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(17, 24, 39, 0.12);
+}
+
+.social-signup-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+@media (max-width: 768px) {
+    .social-signup-card {
+        padding: 26px 22px;
+    }
+
+    .social-signup-header h1 {
+        font-size: 28px;
+    }
+}

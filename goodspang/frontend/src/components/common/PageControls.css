@@ -1,0 +1,4 @@
+.page-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 24px 0; }
+.page-controls button { min-height: 44px; min-width: 64px; padding: 10px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: #fff; color: var(--color-text); cursor: pointer; }
+.page-controls button:disabled { opacity: 0.45; cursor: default; }
+.page-controls span { font-variant-numeric: tabular-nums; }

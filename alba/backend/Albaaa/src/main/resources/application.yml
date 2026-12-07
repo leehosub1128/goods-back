@@ -1,0 +1,13 @@
+stomp:
+  relay:
+    host: localhost
+    port: 61613
+    login: "${ALBA_STOMP_USERNAME:}"
+    passcode: "${ALBA_STOMP_PASSWORD:}"
+
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: "${ALBA_RABBIT_USERNAME:}"
+    password: "${ALBA_RABBIT_PASSWORD:}"

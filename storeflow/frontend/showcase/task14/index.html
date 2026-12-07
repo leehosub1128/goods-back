@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoreFlow PDF primitives</title>
+    <style>
+      :root {
+        --canvas: #ffffff;
+        --focus-ring: #1677e8;
+        --focus-width: 2px;
+        --reference-width: 390px;
+        --reference-height: 844px;
+      }
+      html, body { margin: 0; background: var(--canvas); }
+      #root {
+        display: flex;
+        width: var(--reference-width);
+        height: var(--reference-height);
+        overflow: hidden;
+      }
+      *:focus-visible {
+        outline: var(--focus-width) solid var(--focus-ring);
+        outline-offset: var(--focus-width);
+      }
+      .force-focus [data-focus-evidence="true"] {
+        outline: var(--focus-width) solid var(--focus-ring);
+        outline-offset: var(--focus-width);
+      }
+      [dir="auto"] { word-break: keep-all; overflow-wrap: anywhere; }
+      .large-text [dir="auto"] { font-size: 200% !important; line-height: 1.45 !important; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.2.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.duribeon'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+    runtimeOnly 'org.webjars:swagger-ui:5.30.1'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+    implementation 'io.jsonwebtoken:jjwt-api:0.13.0'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
+    runtimeOnly 'com.h2database:h2'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	compileOnly 'org.projectlombok:lombok'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	runtimeOnly 'org.postgresql:postgresql'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testCompileOnly 'org.projectlombok:lombok'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+    environment 'JWT_SECRET', UUID.randomUUID().toString() + UUID.randomUUID().toString()
+    // Prevent test clients from using credentials already present in a developer shell.
+    ['GMAIL_USERNAME', 'GMAIL_APP_PASSWORD', 'DATA_GO_KR_SERVICE_KEY', 'GEMINI_API_KEY',
+     'AIPLUS_API_KEY', 'CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY',
+     'CLOUDINARY_API_SECRET'].each { name -> environment name, '' }
+    environment 'SPRING_DATASOURCE_URL', 'jdbc:h2:mem:duribeon_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1'
+    environment 'SPRING_DATASOURCE_USERNAME', 'sa'
+    environment 'SPRING_DATASOURCE_PASSWORD', ''
+	useJUnitPlatform()
+}
+
+tasks.named('processResources') {
+    from('docs/openapi.json') { into 'static' }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// Use an ASCII classpath for Gradle's Windows test worker argument file.
+if (System.getProperty('os.name').startsWith('Windows') && !projectDir.path.chars().allMatch { it < 128 }) {
+    layout.buildDirectory.set(new File(System.getenv('LOCALAPPDATA'), "Temp/duribeon-develop-" + Integer.toHexString(projectDir.path.hashCode())))
+}

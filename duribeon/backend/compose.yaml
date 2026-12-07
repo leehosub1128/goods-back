@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: duribeon
+      POSTGRES_USER: duribeon
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - review-data:/var/lib/postgresql/data
+volumes:
+  review-data:

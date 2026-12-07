@@ -1,0 +1,3233 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "두리번 API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/auth/signup": {
+      "post": {
+        "summary": "회원가입",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loginId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[A-Za-z0-9가-힣._-]{1,40}$",
+                    "description": "로그인 아이디. 영문 대소문자를 구분하지 않습니다.",
+                    "example": "duribeon_01"
+                  },
+                  "realName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "description": "본인 프로필에서만 표시하는 이름",
+                    "example": "테스트회원"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 72,
+                    "writeOnly": true
+                  },
+                  "nickname": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "acceptTerms": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "socialRegistration": {
+                    "type": "string",
+                    "description": "첫 소셜 인증 후 받은 일회용 연결 코드"
+                  },
+                  "phoneNumber": {
+                    "type": "string",
+                    "pattern": "^[0-9]{9,15}$",
+                    "example": "01000000000"
+                  },
+                  "emailToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "loginId",
+                  "realName",
+                  "email",
+                  "password",
+                  "nickname",
+                  "acceptTerms",
+                  "phoneNumber",
+                  "emailToken"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tokens"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "이미 사용 중인 아이디 또는 이메일"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "로그인",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "loginId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[A-Za-z0-9가-힣._-]{1,40}$",
+                    "description": "로그인 아이디. 영문 대소문자를 구분하지 않습니다.",
+                    "example": "duribeon_01"
+                  },
+                  "socialRegistration": {
+                    "type": "string",
+                    "description": "첫 소셜 인증 후 받은 일회용 연결 코드"
+                  }
+                },
+                "required": [
+                  "password"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "loginId"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "email"
+                    ]
+                  }
+                ]
+              },
+              "examples": {
+                "loginId": {
+                  "summary": "아이디로 로그인",
+                  "value": {
+                    "loginId": "duribeon_01",
+                    "password": "example-password"
+                  }
+                },
+                "email": {
+                  "summary": "이메일로 로그인",
+                  "value": {
+                    "email": "user@example.com",
+                    "password": "example-password"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tokens"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "로그인 갱신",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "refreshToken"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tokens"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "로그아웃",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "refreshToken"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/auth/password-reset/request": {
+      "post": {
+        "summary": "아이디와 이메일 확인 후 비밀번호 변경 인증번호 발송",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "loginId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[A-Za-z0-9가-힣._-]{1,40}$",
+                    "description": "로그인 아이디. 영문 대소문자를 구분하지 않습니다.",
+                    "example": "duribeon_01"
+                  }
+                },
+                "required": [
+                  "email",
+                  "loginId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "성공"
+          }
+        }
+      }
+    },
+    "/auth/password-reset/complete": {
+      "post": {
+        "summary": "이메일 인증으로 받은 일회용 토큰으로 새 비밀번호 저장",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 72
+                  }
+                },
+                "required": [
+                  "token",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "내 정보",
+        "tags": [
+          "me"
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "maxLength": 254
+                    },
+                    "nickname": {
+                      "type": "string"
+                    },
+                    "loginId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "pattern": "^[A-Za-z0-9가-힣._-]{1,40}$",
+                      "description": "로그인 아이디. 영문 대소문자를 구분하지 않습니다.",
+                      "example": "duribeon_01",
+                      "nullable": true
+                    },
+                    "realName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "description": "본인 프로필에서만 표시하는 이름",
+                      "example": "테스트회원",
+                      "nullable": true
+                    },
+                    "phoneNumber": {
+                      "type": "string",
+                      "pattern": "^[0-9]{9,15}$",
+                      "example": "01000000000",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "nickname",
+                    "loginId",
+                    "realName"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "닉네임 변경",
+        "tags": [
+          "me"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nickname": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "nickname"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      },
+      "delete": {
+        "summary": "탈퇴",
+        "tags": [
+          "me"
+        ],
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/spots": {
+      "get": {
+        "summary": "탐험 지도",
+        "tags": [
+          "spots"
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Spot"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/spots/{id}": {
+      "get": {
+        "summary": "지점 상세",
+        "tags": [
+          "spots"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Spot"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "records": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Card"
+                          }
+                        },
+                        "missions": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Mission"
+                          }
+                        },
+                        "sources": {
+                          "type": "array",
+                          "description": "공공 장소 원자료. 주민 기록 수에는 포함하지 않습니다.",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "type": "string"
+                              },
+                              "externalId": {
+                                "type": "string"
+                              },
+                              "sourceName": {
+                                "type": "string"
+                              },
+                              "address": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string"
+                              },
+                              "facilities": {
+                                "type": "string"
+                              },
+                              "image": {
+                                "type": "string",
+                                "format": "uri",
+                                "nullable": true
+                              },
+                              "sourceUpdated": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "records",
+                        "missions",
+                        "sources"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/spots/{id}/visit": {
+      "put": {
+        "summary": "방문 표시",
+        "tags": [
+          "spots"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/zones": {
+      "get": {
+        "summary": "공동 지도",
+        "tags": [
+          "zones"
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "counts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "category": {
+                              "type": "string",
+                              "enum": [
+                                "STREET",
+                                "BUILDING",
+                                "ART",
+                                "GREENERY",
+                                "FACILITY"
+                              ]
+                            },
+                            "records": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "category",
+                            "records"
+                          ]
+                        }
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "counts",
+                      "message"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discoveries": {
+      "post": {
+        "summary": "촬영·앨범 초안",
+        "tags": [
+          "discoveries"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "spotId": {
+                    "type": "integer"
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "analyze": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "observedKind": {
+                    "type": "string",
+                    "enum": [
+                      "now",
+                      "memory"
+                    ],
+                    "description": "memory일 때만 사진 생략 가능"
+                  },
+                  "video": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "MP4·MOV·WebM 영상 한 개, 32 MiB 이하. photo와 동시 사용 불가."
+                  }
+                },
+                "required": [
+                  "spotId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Card"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discoveries/{id}": {
+      "get": {
+        "summary": "기록 조회",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Card"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "초안 취소·기록 삭제",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "draftOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "true이면 확정된 기록은 삭제하지 않습니다."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/discoveries/{id}/photo": {
+      "get": {
+        "summary": "사진 조회",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discoveries/{id}/confirm": {
+      "put": {
+        "summary": "기록 확정",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "STREET",
+                      "BUILDING",
+                      "ART",
+                      "GREENERY",
+                      "FACILITY"
+                    ]
+                  },
+                  "story": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "observedOn": {
+                    "type": "string",
+                    "description": "관찰 날짜. 한국 시간(Asia/Seoul) 기준 오늘까지 저장할 수 있습니다.",
+                    "format": "date"
+                  },
+                  "isPublic": {
+                    "type": "boolean"
+                  },
+                  "withWhom": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "why": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "roomIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                },
+                "required": [
+                  "category",
+                  "story",
+                  "observedOn",
+                  "isPublic"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Card"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discoveries/{id}/visibility": {
+      "patch": {
+        "summary": "공개 범위 변경",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "isPublic": {
+                    "type": "boolean"
+                  },
+                  "roomIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                },
+                "required": [
+                  "isPublic"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/me/collection": {
+      "get": {
+        "summary": "개인 도감",
+        "tags": [
+          "me"
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cards": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Card"
+                      }
+                    },
+                    "spotCount": {
+                      "type": "integer"
+                    },
+                    "typeCount": {
+                      "type": "integer"
+                    },
+                    "totalSpots": {
+                      "type": "integer"
+                    },
+                    "totalTypes": {
+                      "type": "integer"
+                    },
+                    "questStamps": {
+                      "type": "object",
+                      "description": "현재 회원이 수령한 퀘스트 도장과 수령 시각",
+                      "additionalProperties": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "badges": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "cards",
+                    "spotCount",
+                    "typeCount",
+                    "totalSpots",
+                    "totalTypes",
+                    "badges"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/missions": {
+      "get": {
+        "summary": "공동 미션",
+        "tags": [
+          "missions"
+        ],
+        "parameters": [
+          {
+            "name": "zoneId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Mission"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/missions/{id}/hint": {
+      "post": {
+        "summary": "탐험 안내",
+        "tags": [
+          "missions"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "missionId": {
+                      "type": "integer"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "missionId",
+                    "hint",
+                    "source"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discoveries/{id}/share-caption": {
+      "post": {
+        "summary": "공유 카드",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "showPlace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "caption": {
+                      "type": "string"
+                    },
+                    "hashtags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "placeName": {
+                      "type": "string"
+                    },
+                    "photoUrl": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "caption",
+                    "hashtags",
+                    "placeName",
+                    "photoUrl"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/spots": {
+      "post": {
+        "summary": "지점 등록",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpotInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/spots/{id}": {
+      "put": {
+        "summary": "지점 수정",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpotInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/admin/missions": {
+      "post": {
+        "summary": "미션 등록",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/missions/{id}": {
+      "put": {
+        "summary": "미션 수정",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/admin/discoveries/{id}/hidden": {
+      "put": {
+        "summary": "운영 숨김·복원",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "hidden",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "본문 없음"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "서버 상태",
+        "tags": [
+          "health"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actuator/health": {
+      "get": {
+        "summary": "DB 연결 포함 상태",
+        "tags": [
+          "actuator"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/info": {
+      "get": {
+        "summary": "서비스 식별",
+        "tags": [
+          "api"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "stage": {
+                      "type": "string"
+                    },
+                    "placeCatalog": {
+                      "type": "object",
+                      "properties": {
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "SNAPSHOT",
+                            "SYNCED",
+                            "FAILED"
+                          ]
+                        },
+                        "at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "read": {
+                          "type": "integer"
+                        },
+                        "reason": {
+                          "type": "string",
+                          "description": "최근 갱신에 실패한 경우의 오류 코드"
+                        },
+                        "applied": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "service",
+                    "status",
+                    "stage"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/discoveries/{id}/like": {
+      "put": {
+        "summary": "공개 기록 좋아요 설정·취소",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "liked",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Card"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/spots/resolve": {
+      "post": {
+        "summary": "현재 위치에서 30m 이내 가장 가까운 장소를 연결하거나 새 장소 등록",
+        "tags": [
+          "spots"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "zoneId": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "zoneId",
+                  "name",
+                  "latitude",
+                  "longitude"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "선택된 지점과 신규 생성 여부",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "created": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/places/nearby": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "주변 공공 장소를 가까운 순으로 조회",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90,
+              "example": 37.3
+            }
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "example": 126.83
+            }
+          },
+          {
+            "name": "radius",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20000,
+              "default": 1500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PublicPlace"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/places/missions": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "반경 1.5km 이내 공공 장소 탐험 미션",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90,
+              "example": 37.3
+            }
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "example": 126.83
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlaceMission"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/places/{contentId}": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "공공 장소 상세 정보",
+        "parameters": [
+          {
+            "name": "contentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPlaceDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "등록되지 않은 공공 장소"
+          }
+        }
+      }
+    },
+    "/spots/{id}/public-place": {
+      "get": {
+        "tags": [
+          "places"
+        ],
+        "summary": "두리번 장소에 연결된 공공 장소 상세",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPlaceDetail"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "연결된 공공 자료가 없음"
+          }
+        }
+      }
+    },
+    "/auth/oauth/{provider}/start": {
+      "post": {
+        "summary": "소셜 로그인 시작",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "url",
+                    "verifier"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "verifier": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "returnTo"
+                ],
+                "properties": {
+                  "returnTo": {
+                    "type": "string",
+                    "example": "duribeon://oauth-return"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kakao",
+                "google"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/auth/oauth/{provider}/authorize": {
+      "get": {
+        "summary": "시스템 브라우저에서 인증 열기",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "성공"
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kakao",
+                "google"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/auth/oauth/{provider}/callback": {
+      "get": {
+        "summary": "제공자 인증 후 앱 복귀",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "성공"
+          },
+          "200": {
+            "description": "Expo Go용 일회용 코드 화면"
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kakao",
+                "google"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/auth/oauth/exchange": {
+      "post": {
+        "summary": "두리번 토큰 또는 가입·연결 코드 받기",
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tokens": {
+                      "$ref": "#/components/schemas/Tokens"
+                    },
+                    "registration": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ticket",
+                  "verifier"
+                ],
+                "properties": {
+                  "ticket": {
+                    "type": "string"
+                  },
+                  "verifier": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signup/email/request": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "가입 이메일 인증번호 발송",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "처리됨"
+          }
+        }
+      }
+    },
+    "/auth/signup/email/verify": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "가입 이메일 인증 후 일회용 토큰 발급",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$"
+                  }
+                },
+                "required": [
+                  "email",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리됨",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "token"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/password-reset/verify": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "인증번호 확인 후 비밀번호 변경 토큰 발급",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "loginId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[A-Za-z0-9가-힣._-]{1,40}$",
+                    "description": "로그인 아이디. 영문 대소문자를 구분하지 않습니다.",
+                    "example": "duribeon_01"
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{6}$"
+                  }
+                },
+                "required": [
+                  "email",
+                  "loginId",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리됨",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "token"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login-id/request": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "이름·전화번호·이메일 일치 시 가입 이메일로 아이디 안내",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "realName": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": "string",
+                    "pattern": "^[0-9]{9,15}$",
+                    "example": "01000000000"
+                  }
+                },
+                "required": [
+                  "email",
+                  "realName",
+                  "phoneNumber"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "처리됨"
+          }
+        }
+      }
+    },
+    "/me/recovery-info": {
+      "patch": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "내 계정 복구 정보 등록",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loginId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "pattern": "^[A-Za-z0-9가-힣._-]{1,40}$",
+                    "description": "로그인 아이디. 영문 대소문자를 구분하지 않습니다.",
+                    "example": "duribeon_01"
+                  },
+                  "realName": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": "string",
+                    "pattern": "^[0-9]{9,15}$",
+                    "example": "01000000000"
+                  }
+                },
+                "required": [
+                  "loginId",
+                  "realName",
+                  "phoneNumber"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "처리됨"
+          }
+        }
+      }
+    },
+    "/me/routes/recommend": {
+      "post": {
+        "tags": [
+          "me"
+        ],
+        "summary": "내 관심 기록으로 다른 지역의 산책 코스 추천",
+        "description": "출발지에서 예산 시간 안에 방문할 수 있는 등록 장소와 각 구간의 직선거리를 반환한다. 내 확정 기록에서 키워드별 기록 수를 집계한다.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "format": "double",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lng": {
+                    "type": "number",
+                    "format": "double",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "minutes": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 120
+                  },
+                  "useAi": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "동의한 경우 관심 키워드 횟수와 장소 후보로 AI 추천을 요청한다."
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lng",
+                  "minutes"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "추천 코스. 방문 가능한 후보가 없으면 stops는 빈 배열이다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "keyword": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "keyword",
+                          "count"
+                        ]
+                      }
+                    },
+                    "recordCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "stops": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "spotId": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "latitude": {
+                            "type": "number",
+                            "format": "double",
+                            "minimum": -90,
+                            "maximum": 90
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "format": "double",
+                            "minimum": -180,
+                            "maximum": 180
+                          },
+                          "matchedKeywords": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "legDistanceM": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "spotId",
+                          "name",
+                          "latitude",
+                          "longitude",
+                          "matchedKeywords",
+                          "legDistanceM"
+                        ]
+                      }
+                    },
+                    "distanceM": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "estimatedMinutes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "AI",
+                        "RULE"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "keywords",
+                    "recordCount",
+                    "stops",
+                    "distanceM",
+                    "estimatedMinutes",
+                    "source",
+                    "reason"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 좌표 또는 시간"
+          },
+          "401": {
+            "description": "로그인 필요"
+          }
+        }
+      }
+    },
+    "/groups": {
+      "get": {
+        "summary": "내가 참여한 친구 방 목록",
+        "tags": [
+          "groups"
+        ],
+        "responses": {
+          "200": {
+            "description": "내 방 목록",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Group"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 필요"
+          }
+        }
+      },
+      "post": {
+        "summary": "친구 방 만들기",
+        "tags": [
+          "groups"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "example": "학교 산책 친구"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "생성된 방과 초대 코드",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Group"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "방 이름을 확인해 주세요."
+          },
+          "401": {
+            "description": "로그인 필요"
+          }
+        }
+      }
+    },
+    "/groups/join": {
+      "post": {
+        "summary": "초대 코드로 친구 방에 참여",
+        "tags": [
+          "groups"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "inviteCode": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9]{6}$",
+                    "example": "K7Q2M9"
+                  }
+                },
+                "required": [
+                  "inviteCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "가입한 방. 이미 참여한 회원도 같은 방을 반환합니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Group"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "초대 코드 형식 오류"
+          },
+          "401": {
+            "description": "로그인 필요"
+          },
+          "404": {
+            "description": "해당 코드의 방이 없습니다."
+          },
+          "409": {
+            "description": "방 정원 30명 도달"
+          },
+          "429": {
+            "description": "초대 코드 조회 시도가 너무 많습니다."
+          }
+        }
+      }
+    },
+    "/groups/{id}": {
+      "get": {
+        "summary": "친구 방 상세와 참여자",
+        "tags": [
+          "groups"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "참여한 방",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 필요"
+          },
+          "404": {
+            "description": "없는 방 또는 해당 방에 참여하지 않은 회원"
+          }
+        }
+      }
+    },
+    "/invite/{code}": {
+      "get": {
+        "summary": "공유 링크에서 초대 코드와 앱 열기",
+        "tags": [
+          "groups"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{6}$",
+              "example": "K7Q2M9"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "앱 열기 링크와 초대 코드가 있는 HTML 안내 페이지",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "example": "no-store"
+                }
+              }
+            },
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "초대 코드 형식 오류"
+          }
+        }
+      }
+    },
+    "/discoveries/{id}/video": {
+      "get": {
+        "summary": "영상 재생",
+        "tags": [
+          "discoveries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "요청한 바이트 구간",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "영상이 없거나 조회 권한 없음"
+          }
+        }
+      }
+    },
+    "/discoveries/{id}/rooms": {
+      "get": {
+        "summary": "작성자가 선택한 방",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/discoveries/{id}/comments": {
+      "get": {
+        "summary": "스토리 댓글 목록",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "author": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "스토리에 댓글 등록",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "body"
+                ],
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "등록 완료"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Tokens": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "expiresIn"
+        ]
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "spot_id": {
+            "type": "integer"
+          },
+          "spot_name": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "ai_type": {
+            "type": "string",
+            "enum": [
+              "STREET",
+              "BUILDING",
+              "ART",
+              "GREENERY",
+              "FACILITY"
+            ],
+            "nullable": true
+          },
+          "ai_description": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "STREET",
+              "BUILDING",
+              "ART",
+              "GREENERY",
+              "FACILITY"
+            ],
+            "nullable": true
+          },
+          "story": {
+            "type": "string",
+            "nullable": true
+          },
+          "observed_on": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "is_public": {
+            "type": "boolean"
+          },
+          "photo_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "withWhom": {
+            "type": "string",
+            "nullable": true
+          },
+          "why": {
+            "type": "string",
+            "nullable": true
+          },
+          "observedKind": {
+            "type": "string",
+            "enum": [
+              "now",
+              "memory"
+            ],
+            "nullable": true
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "likeCount": {
+            "type": "integer"
+          },
+          "likedByMe": {
+            "type": "boolean"
+          },
+          "video_url": {
+            "type": "string",
+            "nullable": true,
+            "description": "권한이 필요한 MP4 경로. photo_url은 첫 장면 JPEG."
+          },
+          "friends": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "spot_id",
+          "spot_name",
+          "author",
+          "ai_type",
+          "ai_description",
+          "category",
+          "story",
+          "observed_on",
+          "confirmed",
+          "is_public",
+          "photo_url"
+        ]
+      },
+      "Spot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "zone_id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "UNVISITED",
+              "VISITED",
+              "RECORDED"
+            ]
+          },
+          "public_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "zone_id",
+          "name",
+          "description",
+          "latitude",
+          "longitude",
+          "status",
+          "public_count"
+        ]
+      },
+      "Mission": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "zone_id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "target": {
+            "type": "integer"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "STREET",
+                    "BUILDING",
+                    "ART",
+                    "GREENERY",
+                    "FACILITY"
+                  ]
+                },
+                "target": {
+                  "type": "integer"
+                },
+                "records": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "category",
+                "target",
+                "records"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "zone_id",
+          "title",
+          "progress",
+          "target",
+          "complete",
+          "requirements"
+        ]
+      },
+      "SpotInput": {
+        "type": "object",
+        "properties": {
+          "zoneId": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "zoneId",
+          "name",
+          "description",
+          "latitude",
+          "longitude"
+        ]
+      },
+      "MissionInput": {
+        "type": "object",
+        "properties": {
+          "zoneId": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "required": [
+          "zoneId",
+          "title",
+          "requirements"
+        ]
+      },
+      "PublicPlace": {
+        "type": "object",
+        "properties": {
+          "contentId": {
+            "type": "string"
+          },
+          "spotId": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "typeLabel": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "thumbnail": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "distanceM": {
+            "type": "integer",
+            "nullable": true
+          }
+        }
+      },
+      "PublicPlaceDetail": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "$ref": "#/components/schemas/PublicPlace"
+          },
+          "overview": {
+            "type": "string",
+            "nullable": true
+          },
+          "tel": {
+            "type": "string",
+            "nullable": true
+          },
+          "homepage": {
+            "type": "string",
+            "nullable": true
+          },
+          "useTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "restDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "PlaceMission": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "reward": {
+            "type": "string"
+          },
+          "place": {
+            "$ref": "#/components/schemas/PublicPlace"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Group": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "example": "학교 산책 친구"
+          },
+          "inviteCode": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{6}$",
+            "example": "K7Q2M9"
+          },
+          "memberCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "recordCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coverPhotoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "inviteCode",
+          "memberCount",
+          "recordCount",
+          "coverPhotoUrl",
+          "updatedAt"
+        ]
+      },
+      "GroupMember": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nickname": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "MEMBER"
+            ]
+          },
+          "joinedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "nickname",
+          "role",
+          "joinedAt"
+        ]
+      },
+      "GroupDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Group"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "members": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GroupMember"
+                }
+              },
+              "records": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Card"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "spot_lat": {
+                          "type": "number"
+                        },
+                        "spot_lng": {
+                          "type": "number"
+                        },
+                        "shared_by": {
+                          "type": "string"
+                        },
+                        "shared_at": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "description": "이 방에 공개한 확정 스토리"
+              }
+            },
+            "required": [
+              "members",
+              "records"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}

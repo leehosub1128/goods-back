@@ -1,0 +1,79 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${GMAIL_USERNAME:}
+    password: ${GMAIL_APP_PASSWORD:}
+    properties:
+      "[mail.smtp.auth]": true
+      "[mail.smtp.starttls.enable]": true
+      "[mail.smtp.starttls.required]": true
+      "[mail.smtp.ssl.checkserveridentity]": true
+      "[mail.smtp.connectiontimeout]": 6000
+      "[mail.smtp.timeout]": 8000
+      "[mail.smtp.writetimeout]": 8000
+  servlet:
+    multipart:
+      max-file-size: 32MB
+      max-request-size: 33MB
+  application:
+    name: duribeon-backend
+  flyway:
+    default-schema: duribeon_app
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:55432/duribeon}
+    username: ${DB_USERNAME:duribeon}
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-init-sql: SET search_path TO duribeon_app,public
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.format_sql: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  cors-origins: ${CORS_ORIGINS:http://localhost:8081,http://127.0.0.1:8081}
+
+aiplus:
+  base-url: ${AIPLUS_BASE_URL:}
+  api-key: ${AIPLUS_API_KEY:}
+
+duribeon:
+  catalog:
+    import-enabled: ${DURIBEON_CATALOG_IMPORT_ENABLED:true}
+
+management:
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+---
+# 배포용: 환경 변수로 DB를 받는다. docker compose 자동 실행은 쓰지 않는다.
+spring:
+  config:
+    activate:
+      on-profile: prod
+  docker:
+    compose:
+      enabled: false
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+app:
+  cors-origins: ${CORS_ORIGINS:}

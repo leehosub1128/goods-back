@@ -1,0 +1,103 @@
+spring:
+  config:
+    # Load local credentials for direct IDE launches as well as Gradle bootRun.
+    import: optional:file:./.env.local[.properties]
+  application:
+    name: StoreFlow_back
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./.storeflow-local/storeflow;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+
+  flyway:
+    enabled: ${SPRING_FLYWAY_ENABLED:false}
+
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+          auth: ${SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE:true}
+
+  sql:
+    init:
+      # Default embedded-detection only matches jdbc:h2:mem:, not our file-based local H2 URL,
+      # so schema.sql would silently never run. "always" is safe against production PostgreSQL
+      # too since schema.sql only uses CREATE TABLE/INDEX IF NOT EXISTS.
+      mode: ${SPRING_SQL_INIT_MODE:always}
+
+  jpa:
+    # schema.sql's improvement_checklist_* tables reference store/member, which are
+    # JPA-managed and only exist once Hibernate's ddl-auto has run — so schema.sql must
+    # run after it, not before (the default).
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 25MB
+
+server:
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force-response: true
+
+app:
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:8081}
+  oauth:
+    google-client-id: ${GOOGLE_CLIENT_ID:}
+    google-client-secret: ${GOOGLE_CLIENT_SECRET:}
+    kakao-client-id: ${KAKAO_CLIENT_ID:}
+    kakao-client-secret: ${KAKAO_CLIENT_SECRET:}
+
+jwt:
+  secret: ${JWT_SECRET:}
+  access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:86400000}
+
+webpush:
+  vapid:
+    # 로컬 개발용 기본 키(실제로 유효한 P-256 키쌍). 운영 배포 시 반드시 자체 생성한
+    # 키로 교체할 것 — 기본값을 그대로 쓰면 이 저장소를 clone한 모두가 같은
+    # 개인키를 공유하게 된다.
+    public-key: ${VAPID_PUBLIC_KEY:}
+    private-key: ${VAPID_PRIVATE_KEY:}
+    subject: ${VAPID_SUBJECT:mailto:dev@storeflow.local}
+
+storeflow:
+  ai:
+    enabled: ${STOREFLOW_AI_ENABLED:false}
+    api-key: ${STOREFLOW_AI_API_KEY:${OPENAI_API_KEY:}}
+    model: ${STOREFLOW_AI_MODEL:}
+    provider: ${STOREFLOW_AI_PROVIDER:openai}
+    base-url: ${STOREFLOW_AI_BASE_URL:}
+  issue:
+    urgent-escalation-interval-minutes: ${ISSUE_URGENT_ESCALATION_INTERVAL_MINUTES:30}
+  ocr:
+    api-url: ${OCR_API_URL:https://api.ocr.space/parse/image}
+    api-key: ${OCR_API_KEY:}
+    language: ${OCR_LANGUAGE:kor}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+  api-docs:
+    path: /v3/api-docs

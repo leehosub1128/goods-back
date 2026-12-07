@@ -1,0 +1,118 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'StoreFlow_back'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-websocket'
+    implementation 'nl.martijndwars:web-push:5.1.2'
+    implementation 'org.bouncycastle:bcprov-jdk15on:1.70'
+    implementation 'org.bitbucket.b_c:jose4j:0.7.9'
+    implementation 'org.apache.httpcomponents:httpasyncclient:4.1.5'
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.0'
+    implementation 'io.jsonwebtoken:jjwt-api:0.13.0'
+    implementation 'org.apache.poi:poi-ooxml:5.3.0'
+    compileOnly 'org.projectlombok:lombok'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+    annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform {
+        excludeTags 'postgresql', 'live-ai'
+    }
+}
+
+tasks.register('liveAiTest', Test) {
+    group = 'verification'
+    description = 'Calls the configured Tigris AI with synthetic reports (uses API credits).'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'live-ai'
+    }
+    outputs.upToDateWhen { false }
+}
+
+tasks.register('postgresqlTest', Test) {
+    group = 'verification'
+    description = 'Runs tests that require a real PostgreSQL database.'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'postgresql'
+    }
+}
+
+def bootRunEnvironment = {
+    def localFile = file('.env.local')
+    def localValues = [:]
+    if (localFile.isFile()) {
+        localFile.eachLine { rawLine ->
+            def line = rawLine.replaceFirst(/^\uFEFF/, '').trim()
+            if (!line.isEmpty() && !line.startsWith('#')) {
+                def assignment = line =~ /^([A-Z][A-Z0-9_]*)\s*=\s*(.*)$/
+                if (!assignment.matches()) {
+                    throw new GradleException("backend/.env.local 형식이 올바르지 않습니다. 변수 이름과 등호를 확인하세요.")
+                }
+                def value = assignment[0][2].trim()
+                if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+                    value = value[1..-2]
+                }
+                localValues[assignment[0][1]] = value
+            }
+        }
+    }
+
+    def values = localValues.collectEntries { name, value ->
+        def environmentValue = System.getenv(name)
+        [(name): environmentValue?.trim() ? environmentValue : value]
+    }
+    ['SPRING_DATASOURCE_PASSWORD', 'JWT_SECRET'].each { name ->
+        if (!values[name]) { values[name] = System.getenv(name) }
+    }
+    def requiredValues = values.subMap(['SPRING_DATASOURCE_PASSWORD', 'JWT_SECRET'])
+    def missing = requiredValues.findAll { name, value -> !value || value.startsWith('replace-with-') }.keySet()
+    if (!missing.isEmpty()) {
+        throw new GradleException("필수 로컬 환경 변수(${missing.join(', ')})가 없습니다. backend/.env.example을 backend/.env.local로 복사한 뒤 실제 로컬 값을 입력하세요.")
+    }
+    if (requiredValues.JWT_SECRET.length() < 32) {
+        throw new GradleException('JWT_SECRET은 최소 32자여야 합니다. backend/.env.local의 값을 수정하세요.')
+    }
+    values
+}
+
+tasks.named('bootRun') { task ->
+    doFirst {
+        if (file('.env.local').isFile()) {
+            bootRunEnvironment().each { name, value -> task.environment(name, value) }
+        }
+    }
+}

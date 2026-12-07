@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf8f0"><meta name="description" content="같은 골목, 다른 기억. 학생이 본 간판과 주민이 기억하는 벤치에서 출발해, 사람들의 사진과 이야기가 한 장소의 생활사로 쌓이는 과정을 살펴보세요.">
+  <title>두리번 · 우리 사이의 기억 지도</title>
+  <link rel="canonical" href="https://duribeon-intro.vercel.app/">
+  <meta property="og:url" content="https://duribeon-intro.vercel.app/">
+  <meta property="og:title" content="두리번 · 우리 사이의 기억 지도">
+  <meta property="og:description" content="같은 골목, 다른 기억. 한 장소에 남긴 사진과 한 줄 이야기로 동네의 어제와 오늘을 함께 읽어요.">
+  <link rel="icon" href="assets/duri.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="records.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-4 6 7"/></symbol>
+    <symbol id="room" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m0-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15m8-12v15"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#content">본문 바로가기</a>
+  <header><div class="wrap head"><a class="brand" href="#home" aria-label="두리번 처음으로"><img src="assets/duri.svg" alt=""><b>두리번</b></a>
+  <nav aria-label="주요 메뉴"><a href="#case-study">골목 기록</a><a href="#travel-case">여행 응용</a><a href="#sharing">방 태그</a><a href="#evidence">기록 지도</a><a href="#impact">기대 효과</a></nav>
+  <a class="head-cta" href="#screens"><svg><use href="#phone"/></svg>앱 둘러보기</a></div></header>
+  <main id="content">
+    <section class="hero" id="home"><div class="hero-inner wrap">
+      <div class="hero-copy"><p class="eyebrow"><i></i> OUR MEMORY MAP</p>
+        <h1>우리가 겪은 순간을,<br><em>왜 기록할까요?</em></h1>
+        <p class="lead">가게 사진은 남아도, 그 앞에서 누구를 기다렸는지는 잊히기 쉬워요. 두리번은 주민이 직접 찍은 사진과 서로 나눈 추억을 장소에 모아 동네의 생활사를 기록합니다.</p>
+        <div class="actions"><a class="btn primary" href="#case-study"><svg><use href="#map"/></svg>골목 기록 따라가기</a><a class="btn light" href="#screens">실제 앱 화면 보기</a></div>
+      </div>
+      <figure class="atlas" aria-label="지도 위에 펼친 두리번의 실제 기록 상세 화면과 동네 산책길 사진">
+        <div class="art-map"></div>
+        <div class="print back-print"><img src="assets/park.webp" alt=""><span>동네 산책길에서</span></div>
+        <a class="hero-phone" href="#screens" aria-label="실제 앱 화면 자세히 보기"><img src="assets/screen-record.png" alt="친구 공개로 저장한 호수공원 산책길의 사진과 이야기, 두리번 기록 상세 화면"></a>
+        <div class="mascot-sticker"><img src="assets/duri.svg" alt=""></div>
+        <figcaption><b>함께한 장소 기록</b></figcaption>
+      </figure>
+    </div></section>
+    <section class="wrap intro-spread" id="about" aria-labelledby="intent-title">
+      <div class="section-head"><p class="eyebrow"><i></i> 기획 의도</p><h2 id="intent-title">장소를 기억하면,<br>서로의 이야기를 찾을 수 있어요.</h2>
+        <p>사진을 찍은 날짜나 사람을 몰라도 ‘시장 입구’는 다시 찾을 수 있어요. 그 자리에 서로 다른 시절의 기록을 포개면, 무엇이 달라졌고 사람들이 그곳에서 어떻게 지냈는지도 보입니다.</p>
+      </div>
+      <article class="archive-source" id="archive" aria-labelledby="source-title">
+        <p class="story-label">서울기록원 전시에서 본 생활사 기록</p><h3 id="source-title">둔촌주공의 열두 집</h3>
+        <p>《안녕, 둔촌×가정방문》은 재건축을 앞둔 둔촌주공의 열두 가구를 찾아가 집 안을 촬영하고 주민이 살아온 이야기를 들었습니다. 한 단지의 모습을 열두 집의 생활을 통해 남긴 작업입니다.</p>
+        <a class="text-link" href="https://archives.seoul.go.kr/exhibitions-programs/exhibitions/4060">서울기록원 전시 자료 보기 ↗</a>
+      </article>
+    </section>
+    <section class="case-section" id="case-study" aria-labelledby="alley-title"><div class="wrap">
+      <div class="section-head"><p class="eyebrow"><i></i> 대표 케이스 스터디 · 학교 앞 시장</p><h2 id="alley-title">같은 골목, 다른 기억</h2></div>
+      <div class="case-spread">
+        <figure class="market-picture"><img src="assets/market-notebook.webp" width="960" height="640" loading="lazy" alt="학생이 과일가게의 감 그림 간판을 그리고, 주민은 가게 앞 꽃무늬 타일을 가리키는 삽화"><figcaption>학교 앞 시장 입구 · 인물과 이야기는 가상의 탐방 예시입니다.</figcaption></figure>
+        <div class="case-notes"><h3>학생은 간판을, 주민은 그 앞자리를 기억했어요.</h3>
+          <figure><figcaption>서윤 · 올가을 하굣길</figcaption><blockquote>“맨날 지나쳤는데, 오늘 보니까 과일가게 간판에 감이 손으로 그려져 있었어요.”</blockquote></figure>
+          <figure><figcaption>정희 · 초등학생 때의 기억</figcaption><blockquote>“우린 저 꽃무늬 타일 앞에서 만났어요. 장 보러 간 엄마를 기다리기 딱 좋은 자리였거든요.”</blockquote></figure>
+        </div>
+      </div>
+      <div class="sharing-intent"><h3>왜 SNS처럼 추억을 나눌까요?</h3><p>서윤이 간판 사진을 올리면 정희는 댓글로 그 앞에서 어머니를 기다렸던 이야기를 들려줄 수 있어요. 사진만으로는 알 수 없던 일이 대화 속에서 드러납니다. 이런 기록을 장소와 시기별로 모으면, 몇 해 뒤에는 그 골목이 사람들에게 어떤 곳이었는지 읽을 수 있어요. 두리번이 만들고 싶은 동네 생활사 아카이브입니다.</p></div>
+      <div class="market-walk" id="market-walk"><h3>동네의 한 장면이 기록이 되기까지</h3>
+        <ol class="walk-scenes">
+          <li><img class="walk-frame" src="assets/walk-discover.webp" width="1145" height="1374" loading="lazy" alt="붉은 차양 아래 초록 벤치를 찍는 학생"><h4>걷다가 발견해요</h4><p>시장 입구에서 오래된 초록 벤치가 눈에 들어옵니다.</p></li>
+          <li><img class="walk-frame" src="assets/walk-write.webp" width="1145" height="1374" loading="lazy" alt="휴대폰에서 벤치 사진에 한 줄 기억을 남기는 모습"><h4>사진에 한 줄을 더해요</h4><p>벤치를 찍고 ‘친구를 기다리던 자리’라고 적어요. 장소와 경험한 때도 함께 남깁니다.</p></li>
+          <li><img class="walk-frame" src="assets/walk-collect.webp" width="1145" height="1374" loading="lazy" alt="한 장소의 기록에서 벤치와 타일 사진을 함께 보는 모습"><h4>다른 시선이 쌓여요</h4><p>다음 사람은 벤치 옆 타일을 찍어요. 같은 시장 입구를 열면 두 사람의 발견을 함께 읽을 수 있어요.</p></li>
+          <li><img class="walk-frame" src="assets/walk-revisit.webp" width="1145" height="1374" loading="lazy" alt="옛 사진의 빨간 차양과 지금의 파란 차양을 나란히 보는 모습"><h4>다시 와서 비교해요</h4><p>예전 사진 속 빨간 차양이 지금은 파랗네요. 그대로인 벤치도 새삼 눈에 들어옵니다.</p></li>
+        </ol>
+        <p class="walk-caption">시장 입구의 변화를 상상한 기획 삽화입니다.</p>
+      </div>
+    </div></section>
+    <section class="wrap travel-application" id="travel-case" aria-labelledby="busan-title">
+      <div class="travel-spread">
+        <figure class="busan-picture"><img src="assets/gwangalli.webp" width="1200" height="716" loading="lazy" alt="광안리 해변에서 바라본 밤의 광안대교"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Gwangan_Bridge_and_Gwangalli_Beach_-_Gwangalli2721.jpg">광안리 참고 사진 · lumoplank</a></figcaption></figure>
+        <div class="section-head"><p class="eyebrow"><i></i> 응용 사례 · 친구들과의 여행</p><h2 id="busan-title">광안리의 그날 밤도<br>이렇게 모을 수 있어요.</h2>
+          <p>동네의 공개 기록을 모으는 방식을 친구들만의 여행 앨범에도 쓸 수 있어요. 한 친구는 다리에 불이 켜진 순간을, 다른 친구는 돗자리에 앉은 일행의 뒷모습을 찍습니다. ‘부산 여행’ 방에 공유해 두면 몇 달 뒤에도 광안리 한 곳에서 서로의 저녁을 다시 만나요.</p>
+        </div>
+      </div>
+      <details class="trip-guide" id="guide"><summary>부산 여행에서 두리번을 쓰는 순서</summary>
+        <ol class="trip-steps">
+          <li><span class="trip-stamp stamp-invite" aria-hidden="true"></span><div><b>여행 전</b><h4>친구 초대하기</h4><p>‘부산 여행’ 방의 링크나 6자리 코드를 보내요.</p></div></li>
+          <li><span class="trip-stamp stamp-print" aria-hidden="true"></span><div><b>광안리에서</b><h4>사진 한 장씩</h4><p>같은 장소에 각자 찍은 사진과 한 줄을 더해요.</p></div></li>
+          <li><span class="trip-stamp stamp-tag" aria-hidden="true"></span><div><b>올리기 직전</b><h4>방 태그 고르기</h4><p>함께 보고 싶은 ‘부산 여행’ 방을 골라요.</p></div></li>
+          <li><span class="trip-stamp stamp-map" aria-hidden="true"></span><div><b>몇 달 뒤</b><h4>지도에서 다시 보기</h4><p>방 필터를 켜고 광안리 핀에서 두 사진을 만나요.</p></div></li>
+        </ol>
+      </details>
+    </section>
+    <section class="screen-section" id="screens"><div class="wrap"><div class="section-head"><p class="eyebrow"><i></i> 현재 앱 화면</p><h2>두리번 화면 앨범</h2><p>앱을 열고 친구들과 기록을 남긴 뒤 다시 꺼내 보기까지, 예시 데이터로 실행한 실제 앱을 기능별 영상 11편으로 따라가 보세요.</p></div>
+      <div class="gallery"><div class="gallery-menu">
+        <div id="choices" role="group" aria-label="앱 화면 선택"></div>
+        <div class="scene-controls" role="group" aria-label="앱 화면 탐색">
+          <button type="button" id="scene-prev" aria-label="이전 앱 화면" aria-controls="screen-preview">‹</button>
+          <select id="scene-select" aria-label="앱 화면 선택" aria-controls="screen-preview"></select>
+          <button type="button" id="scene-next" aria-label="다음 앱 화면" aria-controls="screen-preview">›</button>
+        </div>
+      </div>
+        <figure class="screen-preview" id="screen-preview" tabindex="-1" aria-labelledby="screen-caption-title">
+          <div class="screen-stage"><div class="screen-mat"><video id="screen" muted loop playsinline preload="metadata" poster="assets/videos/map-explore.webp" aria-label="지도에서 장소를 탐색하는 앱 화면 영상"></video></div><div class="stage-actions"><button class="enlarge" id="play-toggle" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg><span>일시정지</span></button><button class="enlarge" id="zoom" type="button"><svg aria-hidden="true"><use href="#expand"/></svg>크게 보기</button></div></div>
+          <figcaption><div aria-live="polite" aria-atomic="true"><strong id="screen-caption-title">지도에서 장소 탐색</strong><p id="screen-note"></p></div><small id="map-credit" hidden>지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 기여자</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></small></figcaption>
+        </figure>
+      </div>
+      <div class="screen-flow"><h3>앱 화면 이용 흐름</h3>
+        <ol class="screen-flow-stops">
+          <li><h4>지도에서 시작하기</h4><p>앱을 열고 기록을 남길 장소를 찾아요.</p><div class="flow-links" id="flow-start"></div></li>
+          <li><h4>기록 남기기</h4><p>사진과 한 줄을 남기거나 나만의 장소를 만들어요. 함께 기록할 때는 친구방에 모여요.</p><div class="flow-links" id="flow-record"></div></li>
+          <li><h4>다시 둘러보기</h4><p>장소의 기록을 다시 열고, 타임라인·AI 리포트·도감으로 되돌아봐요.</p>
+            <div class="flow-links" id="flow-place"></div>
+            <div class="flow-links" id="flow-collection"></div>
+          </li>
+        </ol>
+      </div>
+    </div></section>
+    <section class="wrap sharing-section" id="sharing" aria-labelledby="sharing-title">
+      <div class="section-head"><p class="eyebrow"><i></i> 화면 앨범 속 앱의 공개 범위</p><h2 id="sharing-title">누구와 나누고,<br>어떻게 다시 찾을까요?</h2><p>기록을 남길 때 나만 볼지, 친구방에서 함께 볼지, 모두에게 공개할지 고를 수 있어요. 나중에 지도에서 원하는 방의 필터를 켜면 함께 남긴 추억을 모아 볼 수 있어요.</p></div>
+      <dl class="scope-list">
+        <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>이웃</dt><dd><strong>모든 사용자</strong><span>시장 골목에서 발견한 손글씨 간판</span></dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#room"/></svg>친구</dt><dd><strong>내가 고른 방 중 한 곳에라도 참여한 사람</strong><span>부산에서 함께 찍은 여행 사진</span></dd></div>
+        <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>나</dt><dd><strong>작성자 한 사람</strong><span>집에 돌아오는 길에 적은 생각</span></dd></div>
+      </dl>
+      <div class="policy-details"><details open><summary>처음 작성할 때, 무엇이 선택될까요?</summary><p>첫 기록은 <strong>나</strong>로 시작해 작성자만 볼 수 있어요. 이웃과 나누려면 ‘이웃’을, 특정 친구방에 나누려면 ‘친구’를 선택하고 방을 골라요. 다음 글부터는 마지막 선택을 기억하며 올리기 전에 바꿀 수 있습니다.</p></details>
+        <details><summary>방을 나간 뒤에도 다른 사람의 사진을 볼 수 있나요?</summary><p>그 방에만 공유한 다른 사람의 사진은 볼 수 없어요. 같은 사진을 내가 여전히 참여 중인 다른 방에도 공유했다면 그 방을 통해 볼 수 있습니다.</p></details>
+        <details><summary>지도 필터를 켜면 볼 수 있는 사람도 바뀌나요?</summary><p>필터는 이미 볼 수 있는 기록을 지도에서 골라 보는 기능이에요. 친구방에 공유한 사진은 작성자가 고른 방의 현재 멤버에게만 보입니다.</p></details></div>
+    </section>
+    <section class="wrap evidence-section" id="evidence" aria-labelledby="record-map-title"><div class="section-head"><p class="eyebrow"><i></i> 장소별 기록</p><h2 id="record-map-title">같은 산책길에서 만난 장면들</h2><p>누군가는 벤치의 그늘을, 누군가는 첫눈이 내린 아침을 기억해요. 한 장소 핀에 모인 산책 기록을 시간순으로 따라가 보세요.</p></div>
+      <figure class="record-map" aria-labelledby="park-node">
+        <h3 class="place-node" id="park-node"><svg aria-hidden="true"><use href="#pin"/></svg>동네 산책길</h3>
+        <ol class="place-records">
+          <li><img src="assets/park.webp" loading="lazy" alt="공원 나무 그늘 아래 놓인 벤치와 정자"><div class="record-memory"><p class="record-byline"><b>윤하늘</b><time datetime="2020-06">2020년 6월</time></p><p>아빠랑 한 바퀴 돌고 나면 꼭 저 벤치에 앉았다.</p></div></li>
+          <li><img src="assets/path-rain.webp" loading="lazy" alt="비 갠 산책길의 물웅덩이에 비친 나뭇잎"><div class="record-memory"><p class="record-byline"><b>박지우</b><time datetime="2021-07">2021년 7월</time></p><p>비가 그쳐 우산을 접었더니 발밑에도 나무가 보였다.</p></div></li>
+          <li><img src="assets/path-snow.webp" loading="lazy" alt="산책길과 벤치를 하얗게 덮은 첫눈"><div class="record-memory"><p class="record-byline"><b>정수빈</b><time datetime="2023-12">2023년 12월</time></p><p>첫눈이 와서 일부러 이 길로 돌아갔다.</p></div></li>
+          <li><img src="assets/shrub-autumn.webp" loading="lazy" alt="산책길 햇빛 아래 주황빛으로 물든 잎"><div class="record-memory"><p class="record-byline"><b>이도현</b><time datetime="2024-10">2024년 10월</time></p><p>매일 걷던 길인데, 오늘은 잎이 유난히 붉었다.</p></div></li>
+          <li><img src="assets/path-dusk.webp" loading="lazy" alt="해 질 무렵 빛이 내려앉은 산책길"><div class="record-memory"><p class="record-byline"><b>강유진</b><time datetime="2025-09">2025년 9월</time></p><p>집에 가려다 노을이 아까워 벤치에 조금 더 앉아 있었다.</p></div></li>
+        </ol>
+        <figcaption>한 산책길에 쌓이는 기억을 보여주는 예시입니다. 비 갠 길·첫눈·노을 장면은 AI로 만들었고, 이름·시기·이야기는 가상입니다.</figcaption>
+      </figure>
+    </section>
+    <section class="impact-section" id="impact" aria-labelledby="impact-title"><div class="wrap">
+      <div class="section-head"><p class="eyebrow"><i></i> 기대 효과</p><h2 id="impact-title">내가 남긴 한 줄이,<br>다음 사람의 동네 읽기가 됩니다.</h2>
+        <p>동네가 바뀌어도 사람들이 그곳에서 어떻게 살아왔는지 알 수 있도록. 한 사람의 기록에서 시작한 가치가 쌓이면서 동네 전체의 생활사로 넓어집니다.</p></div>
+
+      <div class="value-flow" aria-label="두리번의 가치가 만들어지는 순서">
+        <p class="flow-band band-personal">개인적 가치</p><p class="flow-band band-social">사회적 가치 · 공익성</p>
+        <ol>
+          <li><b>01</b><strong>기록</strong><span>사진과 한 줄에 장소와 시기를 함께 남겨요</span></li>
+          <li><b>02</b><strong>수집</strong><span>발견이 내 도감에 한 장씩 쌓여요</span></li>
+          <li><b>03</b><strong>가치 발견</strong><span>같은 장소의 여러 시선과 시기를 비교해요</span></li>
+          <li><b>04</b><strong>활용 · 보존</strong><span>동네 생활사를 다시 읽는 자료가 돼요</span></li>
+        </ol>
+      </div>
+
+      <div class="value-board">
+        <article class="value-col personal" aria-labelledby="personal-title">
+          <header><p class="value-tag">나에게</p><h3 id="personal-title">개인적 가치</h3><p>오늘 본 장면을 다시 찾고, 익숙한 동네를 새로 보게 돼요.</p></header>
+          <ol class="value-items">
+            <li><small>디지털 아카이빙</small><h4>다시 찾는 나의 기억</h4><p>사진에 장소와 시기를 붙여 두면, 날짜를 잊어도 지도에서 그 장소를 열어 그날의 장면을 다시 찾을 수 있어요.</p></li>
+            <li><small>발견</small><h4>익숙한 동네를 새로 보는 눈</h4><p>다른 사람이 같은 시장 입구에서 찍은 타일 사진을 보면, 다음에 그 길을 지날 때 전에는 못 본 무늬를 찾아보게 돼요.</p></li>
+            <li><small>수집 · 게이미피케이션</small><h4>모으는 즐거움</h4><p>첫 기록이 도감의 첫 카드가 되고, 공개하면 공동 지도에 내 이야기가 더해져요. 미션 없이도 누구나 무엇을 남길지 직접 정해요.</p></li>
+          </ol>
+        </article>
+
+        <figure class="value-bridge" aria-labelledby="bridge-title">
+          <span class="bridge-arrow from-left" aria-hidden="true">→</span><span class="bridge-arrow from-right" aria-hidden="true">←</span>
+          <p class="bridge-head" id="bridge-title">기록이 모이면</p>
+          <p class="bridge-place"><svg aria-hidden="true"><use href="#pin"/></svg>시장 입구의 벤치</p>
+          <ul class="bridge-voices">
+            <li>“친구를 기다리던 자리”</li>
+            <li>“장을 보고 쉬어 가던 자리”</li>
+            <li>“이웃과 마주치던 자리”</li>
+          </ul>
+          <p class="bridge-result">이 동네 사람들이 쉬고, 만나고, 관계를 맺어 온 자리</p>
+          <figcaption>‘내가 기억하는 벤치’가<br>‘동네의 생활사’로 넓어져요.</figcaption>
+        </figure>
+
+        <article class="value-col social" aria-labelledby="social-title">
+          <header><p class="value-tag">우리 동네에</p><h3 id="social-title">사회적 가치 <span>· 공익성</span></h3><p>여러 사람의 경험이 다음 세대가 읽는 동네의 기록이 돼요.</p></header>
+          <ol class="value-items">
+            <li><small>시민 참여</small><h4>주민이 함께 쓰는 생활사</h4><p>동네의 역사를 누가 남길까요? 그곳에 살고 오간 여러 주민의 시선이 한 장소에 모여, 한 사람의 기억으로는 보이지 않던 쓰임이 드러나요.</p></li>
+            <li><small>변화 기록</small><h4>사라진 뒤에도 읽히는 동네</h4><p>장소가 바뀌면 그때의 풍경은 현장에서 다시 볼 수 없어요. 여러 시기의 기록으로 무엇이 남고 무엇이 달라졌는지 살펴볼 수 있어요.</p></li>
+            <li><small>지역 활용 · 보존</small><h4>다음 세대를 위한 공공 자료</h4><p>공개 기록은 지역 탐방·교육·전시와 동네 변화 논의에 쓰여요. 출처와 기여자의 동의가 확인된 자료는 기록기관과 장기 보존 가능성을 검토해요.</p></li>
+          </ol>
+          <p class="value-proof">실제로 재건축을 앞둔 <a href="#archive">둔촌주공 주민의 기록</a>은 서울기록원에서 시민기록으로 전시됐어요.</p>
+        </article>
+      </div>
+
+      <div class="value-users"><h3>쌓인 기록은 누가 쓰게 될까요?</h3>
+        <dl>
+          <div><dt>주민</dt><dd>옛 모습과 동네의 변화를 살펴보고, 익숙한 가게 앞에 얽힌 이웃의 이야기를 읽어요.</dd></div>
+          <div><dt>학교 · 지역 단체</dt><dd>선배가 남긴 골목 사진을 들고 다시 걸으며 탐방·교육·작은 전시의 자료로 써요.</dd></div>
+          <div class="is-review"><dt>기록기관 협력 <small>검토 단계</small></dt><dd>출처와 이용 동의를 확인한 공개 기록을 지역 생활사 자료로 장기 보존할 수 있을지 함께 검토해요.</dd></div>
+        </dl>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="#home"><img src="assets/duri.svg" alt=""><b>두리번</b></a><p>우리 사이의 기억 지도</p></div></footer>
+  <dialog id="viewer" aria-label="앱 화면 영상 크게 보기"><div class="viewer-head"><b id="viewer-title"></b><button type="button" id="close">닫기 ✕</button></div><video id="full-screen" muted loop playsinline controls preload="none"></video></dialog>
+</body></html>
